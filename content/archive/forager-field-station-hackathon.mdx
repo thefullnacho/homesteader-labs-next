@@ -1,11 +1,11 @@
 ---
 title: "We Built a Pocket Forager for the Build Small Hackathon"
-description: "We entered Hugging Face's Build Small Hackathon with Forager's Field Station, a tiny AI that identifies wild plants and mushrooms from a photo and refuses when it isn't sure. Try the browser version, no install required."
+description: "We entered Hugging Face's Build Small Hackathon with Forager's Field Station, a tiny AI that identifies wild plants and mushrooms from a photo and refuses when it isn't sure."
 date: "2026-06-18"
 author: "Alex de Brantes"
 tags: ["build-log", "foraging", "machine-learning", "hackathon", "off-grid"]
 category: "build-log"
-excerpt: "Most AI gets bigger every year. This one had to get smaller. Here's the story of the pocket-sized forager we built for Hugging Face's Build Small Hackathon, and how you can try it in your browser right now."
+excerpt: "Most AI gets bigger every year. This one had to get smaller. Here's the story of the pocket-sized forager we built for Hugging Face's Build Small Hackathon, and what we learned from the original demo."
 ---
 
 
@@ -21,19 +21,19 @@ Here's the honest version of why it has to be small. Picture where you actually 
 
 So that's what it is: four small models (a "router" that sorts your photo into berry, mushroom, or plant, then a specialist that makes the actual call) totaling about 40 million parameters. In 2026 terms, that's a rounding error. It runs on a plain processor, no fancy graphics card, no internet.
 
-## The version you can try is the same brain as the handheld
+## The original hackathon demo
 
-We're building this for real as a handheld field device, a little box you can carry on a walk. The Space we entered in the hackathon is the **exact same models**, just running in your web browser on a regular computer instead of on the gadget. Same brain, different body. So if you want to see what the device does without waiting for the hardware, you can poke at it today:
+We built the prototype for a handheld field device, a little box you can carry on a walk. For the hackathon, we ran the same models on a regular computer so people could see what the device did without the hardware.
 
-**👉 [Try Forager's Field Station in your browser](https://build-small-hackathon-forager-field-notes.hf.space/)**
+> **Update, December 2026:** This post describes the original hackathon build. In later testing, the one-photo version incorrectly labeled two toxic mushrooms as safe. The video shows how the prototype worked. Never use a photo app to decide whether a wild mushroom is safe to eat.
 
-Point it at a photo and watch it work. It's also fun to try to break it: show it your shoe, or a car, or your dog, and see if it correctly says "that's not food, I'm not playing."
+**[Watch the 4-minute demo](https://youtu.be/VsLo-ZmxIaU)**
 
 ## The one rule: when in doubt, shut up
 
 The thing we're proudest of isn't the accuracy. It's the *refusing*.
 
-Anybody can build an identifier that always gives you an answer. The trouble is that a confident wrong answer about a mushroom can end somebody's life. Amanita and a few of its cousins are genuinely deadly, and they have edible-looking doubles. So we built the whole system to **refuse by default**. If it isn't sure, it says so. If a "safe" guess and a "deadly" warning disagree, the deadly warning wins, every time. Across our tests it never once labeled a deadly specimen as something you could eat.
+Anybody can build an identifier that always gives you an answer. The trouble is that a confident wrong answer about a mushroom can end somebody's life. Amanita and a few of its cousins are genuinely deadly, and they have edible-looking doubles. So we built the whole system to **refuse by default**. If it isn't sure, it says so. If a "safe" guess and a "deadly" warning disagree, the deadly warning wins, every time. In the original hackathon test set, it never labeled a deadly specimen as something you could eat.
 
 To be crystal clear, because it matters: **this is an identification aid, never an authority.** Nothing it says should send food to your mouth without a qualified human double-checking. We'd rather it annoy you with a shrug than hurt you with confidence.
 
@@ -42,7 +42,6 @@ To be crystal clear, because it matters: **this is an identification aid, never 
 This post is the friendly version. If you're the kind of person who wants the engineering, the architecture decisions, the safety-versus-usefulness tradeoff, and the embarrassing one-line bug that convinced us our safety net was broken when it had been working all along, we wrote the whole build story up as field notes:
 
 - 📓 **[Read the full build story (Field Notes)](https://huggingface.co/spaces/build-small-hackathon/Forager-Field-Notes/blob/main/FIELD_NOTES.md)**
-- 🎬 **[Watch the 4-minute demo](https://youtu.be/VsLo-ZmxIaU)**: real backyard photos, including a deadly lookalike getting refused
 - 📦 **[Download the models](https://huggingface.co/HomesteaderLabs/forager-field-station-models)**: open weights, Apache-2.0, do what you like with them
 
 We open-sourced the models on purpose. The point was never to lock anyone in. It was to prove that small, honest, offline AI is good enough to trust your feet to, and to keep the forager in you sharp instead of replacing them.
